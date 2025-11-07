@@ -396,3 +396,205 @@ Donde:
 - El código está documentado con JavaDoc
 - Se incluyen ejemplos prácticos para cada estructura
 - Las implementaciones son educativas y listas para producción
+
+---
+
+## ACTIVIDAD: Comparación de Rendimiento - Búsqueda y Ordenamiento
+
+### Descripción
+Esta actividad compara el rendimiento de diferentes algoritmos de búsqueda y ordenamiento para arreglos y matrices, incluyendo comparaciones con métodos nativos de Java.
+
+### Algoritmos de Ordenamiento Implementados
+
+#### 1. Bubble Sort (Ordenamiento Burbuja)
+**Archivo:** `src/main/algoritmos/SortAlgorithms.java`
+
+- **Complejidad**: O(n²) en tiempo, O(1) en espacio
+- **Características**: Simple pero lento, solo recomendado para arreglos pequeños
+- **Optimización**: Detecta si el arreglo ya está ordenado
+
+#### 2. Insertion Sort (Ordenamiento por Inserción)
+**Archivo:** `src/main/algoritmos/SortAlgorithms.java`
+
+- **Complejidad**: O(n²) en el peor caso, O(n) en el mejor caso (ya ordenado)
+- **Espacio**: O(1)
+- **Características**: Eficiente para arreglos pequeños o casi ordenados
+
+#### 3. Selection Sort (Ordenamiento por Selección)
+**Archivo:** `src/main/algoritmos/SortAlgorithms.java`
+
+- **Complejidad**: O(n²) siempre
+- **Espacio**: O(1)
+- **Características**: Siempre O(n²), no recomendado para arreglos grandes
+
+#### 4. Merge Sort (Ordenamiento por Mezcla)
+**Archivo:** `src/main/algoritmos/SortAlgorithms.java`
+
+- **Complejidad**: O(n log n) siempre
+- **Espacio**: O(n)
+- **Características**: Consistente, estable, usa espacio extra
+
+#### 5. Quick Sort (Ordenamiento Rápido)
+**Archivo:** `src/main/algoritmos/SortAlgorithms.java`
+
+- **Complejidad**: O(n log n) en promedio, O(n²) en el peor caso
+- **Espacio**: O(log n) debido a la recursión
+- **Características**: Muy rápido en la práctica, divide y vencerás
+
+#### 6. Arrays.sort() (Método Nativo de Java)
+- **Complejidad**: O(n log n) - usa TimSort (variante optimizada de merge sort)
+- **Características**: Optimizado, RECOMENDADO para producción
+
+### Algoritmos de Búsqueda Implementados
+
+#### 1. Linear Search (Búsqueda Lineal)
+**Archivo:** `src/main/algoritmos/SearchAlgorithms.java`
+
+- **Complejidad**: O(n) en el peor caso
+- **Características**: Funciona en arreglos no ordenados
+- **Aplicación**: Útil cuando el arreglo no está ordenado o es pequeño
+
+#### 2. Binary Search (Búsqueda Binaria)
+**Archivo:** `src/main/algoritmos/SearchAlgorithms.java`
+
+- **Complejidad**: O(log n)
+- **Requisito**: El arreglo debe estar ordenado
+- **Características**: Muy eficiente, divide y vencerás
+- **Implementaciones**: Iterativa y recursiva
+
+#### 3. Arrays.binarySearch() (Método Nativo de Java)
+- **Complejidad**: O(log n)
+- **Características**: Optimizado, RECOMENDADO para producción
+
+### Búsqueda y Ordenamiento en Matrices
+
+#### Búsqueda en Matrices
+- **Búsqueda Lineal**: O(n * m) donde n es filas y m es columnas
+- **Búsqueda Optimizada**: O(n + m) para matrices ordenadas (filas y columnas ordenadas)
+
+#### Ordenamiento en Matrices
+- **Por Filas**: Ordena cada fila de la matriz usando el algoritmo seleccionado
+- **Por Columnas**: Ordena cada columna de la matriz usando el algoritmo seleccionado
+
+### Comparador de Rendimiento
+
+**Archivo:** `src/main/algoritmos/SearchSortPerformanceComparator.java`
+
+El comparador de rendimiento mide:
+- Tiempo de ejecución en nanosegundos y milisegundos
+- Correctitud de los resultados (verificación de ordenamiento)
+- Comparación entre algoritmos manuales y nativos
+- Rendimiento con diferentes tamaños de datos
+- Rendimiento en diferentes casos (ordenado, reverso, aleatorio)
+
+### Estructura del Proyecto
+
+```
+src/main/
+├── algoritmos/
+│   ├── SearchAlgorithms.java              # Algoritmos de búsqueda
+│   ├── SortAlgorithms.java                # Algoritmos de ordenamiento
+│   └── SearchSortPerformanceComparator.java # Comparador de rendimiento
+└── logica/
+    └── SearchSortPerformanceMain.java     # Clase principal de demostración
+```
+
+### Compilación y Ejecución
+
+#### Con Maven:
+```bash
+# Compilar el proyecto
+mvn clean compile
+
+# Ejecutar la comparación de rendimiento
+mvn exec:java -Dexec.mainClass="logica.SearchSortPerformanceMain"
+```
+
+#### Con Java directamente:
+```bash
+# Compilar (desde la raíz del proyecto)
+javac -encoding UTF-8 -d build -cp "src/main" src/main/algoritmos/*.java src/main/logica/SearchSortPerformanceMain.java
+
+# Ejecutar
+java -cp build logica.SearchSortPerformanceMain
+```
+
+### Casos de Prueba Incluidos
+
+La clase principal incluye:
+
+1. **Ordenamiento de Arreglos**:
+   - Arreglo pequeño (100 elementos)
+   - Arreglo mediano (1,000 elementos)
+   - Arreglo grande (10,000 elementos)
+   - Arreglo ya ordenado (mejor caso)
+   - Arreglo ordenado en reversa (peor caso)
+
+2. **Búsqueda en Arreglos**:
+   - Búsqueda en arreglo ordenado (10,000 elementos)
+   - Búsqueda de elemento al inicio
+   - Búsqueda de elemento al final
+   - Búsqueda de elemento en el medio
+
+3. **Búsqueda en Matrices**:
+   - Búsqueda lineal en matriz pequeña (10x10)
+   - Búsqueda optimizada en matriz ordenada (20x20)
+
+4. **Ordenamiento de Matrices**:
+   - Ordenamiento por filas (matriz 50x50)
+   - Ordenamiento por columnas (matriz 50x50)
+
+### Resultados Esperados
+
+#### Algoritmos de Ordenamiento (tiempo relativo):
+1. **Más rápido**: Arrays.sort() y Quick Sort (para datos aleatorios)
+2. **Consistente**: Merge Sort (siempre O(n log n))
+3. **Para datos casi ordenados**: Insertion Sort
+4. **Más lento**: Bubble Sort y Selection Sort
+
+#### Algoritmos de Búsqueda (tiempo relativo):
+1. **Más rápido**: Binary Search y Arrays.binarySearch() (O(log n))
+2. **Más lento**: Linear Search (O(n))
+
+### Análisis de Complejidades
+
+| Algoritmo | Mejor Caso | Caso Promedio | Peor Caso | Espacio |
+|-----------|-----------|---------------|-----------|---------|
+| **Ordenamiento** | | | | |
+| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) |
+| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) |
+| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) |
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) |
+| Quick Sort | O(n log n) | O(n log n) | O(n²) | O(log n) |
+| Arrays.sort() | O(n) | O(n log n) | O(n log n) | O(n) |
+| **Búsqueda** | | | | |
+| Linear Search | O(1) | O(n) | O(n) | O(1) |
+| Binary Search | O(1) | O(log n) | O(log n) | O(1) |
+| Arrays.binarySearch() | O(1) | O(log n) | O(log n) | O(1) |
+
+### Conclusiones y Recomendaciones
+
+1. **Para Producción**:
+   - ✅ Usar `Arrays.sort()` para ordenamiento
+   - ✅ Usar `Arrays.binarySearch()` para búsqueda
+   - ✅ Estos métodos están altamente optimizados
+
+2. **Para Aprendizaje**:
+   - ✅ Implementar Merge Sort y Quick Sort
+   - ✅ Entender Binary Search
+   - ✅ Comparar complejidades teóricas vs. rendimiento real
+
+3. **Cuándo Usar Cada Algoritmo**:
+   - **Bubble/Insertion/Selection**: Solo para arreglos muy pequeños (< 50 elementos)
+   - **Merge Sort**: Cuando necesitas estabilidad y consistencia
+   - **Quick Sort**: Cuando necesitas velocidad en datos aleatorios
+   - **Binary Search**: Siempre que el arreglo esté ordenado
+   - **Linear Search**: Solo si el arreglo no está ordenado y es pequeño
+
+### Notas Adicionales
+
+- Todas las implementaciones incluyen manejo de casos edge
+- El código está documentado con JavaDoc
+- Se incluyen mediciones de tiempo precisas (nanosegundos)
+- Las comparaciones incluyen verificación de correctitud
+- Los resultados pueden variar según el hardware y JVM
